@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoon and Curvin family tree</title>
+<meta name="claude:search" content="A family tree diagram and biographical notes for the Yoon and Curvin families, joined by marriage in 2026. Readers follow three generations from grandparents to the couple, read short biographies, and learn the history of the Korean Yoon surname and the English Curwen/Curvin surname. Looks like an illustrated genealogy chart with person cards and connecting lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1b1a);--ink:light-dark(#18201f,#e9efed);--mute:light-dark(#56615f,#a6b3b0);
+--field:light-dark(#1f4e4a,#173a37);--fieldink:#f2f7f5;--celadon:light-dark(#cfe3dc,#24403c);
+--accent:light-dark(#c63b25,#ff7a62);--card:light-dark(#ffffff,#152624);--line:light-dark(#9fb9b2,#3d5a55);
+--yoon:light-dark(#1f4e4a,#7fc4b5);--curvin:light-dark(#5a3f8c,#b9a3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gowun Batang",Georgia,serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--field);color:var(--fieldink);padding:40px 0 48px}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+header p{max-width:68ch;margin:14px 0 0;opacity:.92}
+.hanja{font-size:clamp(28px,4vw,40px);opacity:.75;margin-left:.3em}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-block:12px;font-size:14px;font-weight:500}
+nav a{text-decoration:none;flex:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 26px}
+
+/* tree */
+.tree{background:var(--celadon);border-radius:14px;padding:24px 18px 28px}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.side h3{font-size:20px;text-align:center;margin-bottom:12px}
+.side.y h3{color:var(--yoon)}.side.c h3{color:var(--curvin)}
+.gp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.couple{display:flex;flex-direction:column;gap:6px;position:relative}
+.p{background:var(--card);border-radius:10px;padding:10px 12px;border-top:4px solid var(--line);font-size:14px}
+.y .p{border-top-color:var(--yoon)}.c .p{border-top-color:var(--curvin)}
+.p b{display:block;font-size:15px}
+.p small{display:block;color:var(--mute);font-size:13px}
+.p.unk{background:transparent;border:2px dashed var(--line);color:var(--mute)}
+.p.unk b{font-weight:500}
+.wed{font-size:13px;text-align:center;color:var(--mute)}
+.down{width:2px;height:22px;background:var(--line);margin:0 auto}
+.par{max-width:340px;margin:0 auto}
+.kids{max-width:620px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.kids .p{font-size:15px;padding:14px 16px}
+.kids .p b{font-size:19px;font-family:"Gowun Batang",Georgia,serif}
+.ring{font-family:"Gowun Batang",serif;color:var(--accent);font-size:34px;text-align:center}
+.joinbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.joinbar div{height:22px;border-bottom:2px solid var(--line)}
+.joinbar div:first-child{border-right:2px solid var(--line);margin-right:calc(50% - 1px)}
+.joinbar div:last-child{border-left:2px solid var(--line);margin-left:calc(50% - 1px)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:18px}
+.key span{display:flex;gap:6px;align-items:center}
+.key i{width:22px;height:14px;border-radius:3px;display:inline-block}
+@media(max-width:700px){
+ .sides,.joinbar{grid-template-columns:minmax(0,1fr)}.joinbar{display:none}
+ .kids{grid-template-columns:minmax(0,1fr)}.ring{font-size:20px}
+}
+
+/* bios */
+.bios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.bio{border-left:4px solid var(--yoon);padding:4px 0 4px 18px}
+.bio.c{border-left-color:var(--curvin)}
+.bio h3{font-size:22px}
+.bio .role{color:var(--mute);font-size:14px;margin:4px 0 8px}
+.bio p{margin:0 0 8px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--celadon);margin-right:6px}
+.tag.warn{background:light-dark(#fde3dd,#4a221b);color:var(--accent)}
+
+/* heritage */
+.her{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
+.her article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.her h3{font-size:26px;margin-bottom:4px}
+.her .big{font-family:"Gowun Batang",serif;font-size:56px;line-height:1;color:var(--accent);float:right;margin:0 0 6px 12px}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;font-size:15px}
+.steps b{color:var(--accent);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+
+.qs{display:grid;gap:12px;counter-reset:q;padding:0;list-style:none;max-width:860px}
+.qs li{background:var(--celadon);border-radius:10px;padding:12px 16px}
+.qs li b{display:block}
+.src{font-size:14px;columns:2 320px;padding-left:18px}
+.src li{margin-bottom:6px;break-inside:avoid}
+footer{padding:28px 0 48px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>The Yoon and Curvin families<span class="hanja">尹</span></h1>
+<p>Caroline Yoon and William Franklin "Will" Curvin celebrated their wedding in San Francisco on 30 October 2026, joining a Korean-American Yoon family from Atlanta with a Curvin family whose surname traces to the Curwens of the English–Scottish border. This first draft shows what records confirm, marks what is still a guess, and lists the questions that will take the tree further back.</p>
+</div></header>
+
+<nav><div class="wrap scroll">
+<a href="#tree">Family tree</a><a href="#people">Biographies</a><a href="#heritage">Surname heritage</a><a href="#next">Open questions</a><a href="#sources">Sources</a>
+</div></nav>
+
+<main>
+<section id="tree"><div class="wrap">
+<h2>Three generations, two lines</h2>
+<p class="lede">Solid cards are confirmed. Cards marked "probable" are strong inferences that need a family member to confirm. Dashed cards are ancestors not yet identified.</p>
+<div class="tree">
+ <div class="sides">
+  <div class="side y">
+   <h3>Yoon line</h3>
+   <div class="gp">
+    <div class="couple"><div class="p unk"><b>Father of Tim</b><small>Yoon (윤) · Korea</small></div><div class="p unk"><b>Mother of Tim</b><small>Not yet identified</small></div></div>
+    <div class="couple"><div class="p unk"><b>Father of Imelda</b><small>Not yet identified</small></div><div class="p unk"><b>Mother of Imelda</b><small>Not yet identified</small></div></div>
+   </div>
+   <div class="down"></div>
+   <div class="par couple">
+    <div class="p"><b>Sangwook "Tim" Yoon</b><small>Father of the bride · Atlanta, Georgia</small></div>
+    <div class="wed">married</div>
+    <div class="p"><b>Imelda Yoon</b><small>Mother of the bride · Atlanta, Georgia · maiden name not yet recorded</small></div>
+   </div>
+  </div>
+  <div class="side c">
+   <h3>Curvin line</h3>
+   <div class="gp">
+    <div class="couple"><div class="p unk"><b>Father of Tom</b><small>Curvin · not yet identified</small></div><div class="p unk"><b>Mother of Tom</b><small>Not yet identified</small></div></div>
+    <div class="couple"><div class="p unk"><b>Father of Will's mother</b><small>Not yet identified</small></div><div class="p unk"><b>Mother of Will's mother</b><small>Not yet identified</small></div></div>
+   </div>
+   <div class="down"></div>
+   <div class="par couple">
+    <div class="p"><b>Thomas W. "Tom" Curvin</b><small>Probable father of the groom · Atlanta attorney</small></div>
+    <div class="wed">married</div>
+    <div class="p unk"><b>Mother of Will</b><small>Not yet identified</small></div>
+   </div>
+  </div>
+ </div>
+ <div class="down"></div>
+ <div class="kids">
+  <div class="p" style="border-top-color:var(--yoon)"><b>Caroline Yoon</b><small>Daughter of Tim and Imelda Yoon · San Francisco</small></div>
+  <div class="ring">⚭<br><small style="font-size:13px;font-family:Inter,sans-serif;color:var(--mute)">30 Oct 2026</small></div>
+  <div class="p" style="border-top-color:var(--curvin)"><b>William Franklin Curvin</b><small>"Will" · San Francisco</small></div>
+ </div>
+ <div class="key"><span><i style="background:var(--yoon)"></i>Yoon line</span><span><i style="background:var(--curvin)"></i>Curvin line</span><span><i style="border:2px dashed var(--line)"></i>Not yet identified</span></div>
+</div>
+</div></section>
+
+<section id="people"><div class="wrap">
+<h2>The people</h2>
+<p class="lede">Short biographies from family records and public sources. Anything not yet confirmed is labelled.</p>
+<div class="bios">
+ <div class="bio">
+  <h3>Caroline Yoon</h3>
+  <div class="role">The bride · daughter of Tim and Imelda Yoon</div>
+  <p>Caroline's parents live in Atlanta, Georgia; she now lives in San Francisco. In 2026 she and Will settled in the city's Noe Valley neighbourhood, and on Friday, 30 October 2026 the two families gathered at Spruce in San Francisco for a lunch celebrating their wedding.</p>
+  <p><span class="tag">Confirmed</span>parents, San Francisco home, wedding celebration date</p>
+ </div>
+ <div class="bio c">
+  <h3>William Franklin "Will" Curvin</h3>
+  <div class="role">The groom</div>
+  <p>Will carries the Curvin surname, a rare American spelling of the old Cumbrian name Curwen (about 640 Americans held it in the 2020 census). He and Caroline were engaged by September 2026 and celebrated their wedding in San Francisco that October.</p>
+  <p><span class="tag">Confirmed</span>full name, wedding celebration <span class="tag warn">To confirm</span>parents, birthplace</p>
+ </div>
+ <div class="bio">
+  <h3>Sangwook "Tim" Yoon</h3>
+  <div class="role">Father of the bride</div>
+  <p>Tim carries the Korean given name Sangwook (상욱) alongside the English name Tim, a common pattern for Korean-American families. He and Imelda make their home in Atlanta, Georgia. His parents, the Korean generation of this line, are the most important next people to add to the tree.</p>
+  <p><span class="tag">Confirmed</span>names, Atlanta home <span class="tag warn">To add</span>birth year and place, parents, Yoon clan seat</p>
+ </div>
+ <div class="bio">
+  <h3>Imelda Yoon</h3>
+  <div class="role">Mother of the bride</div>
+  <p>Imelda is Tim's wife and Caroline's mother, based in Atlanta. Her maiden name and family origins are not yet recorded here; they will open a third ancestral line for Caroline.</p>
+  <p><span class="tag warn">To add</span>maiden name, birthplace, parents</p>
+ </div>
+ <div class="bio c">
+  <h3>Thomas W. "Tom" Curvin</h3>
+  <div class="role">Probable father of the groom</div>
+  <p>Tom Curvin is an Atlanta litigation attorney at Eversheds Sutherland (US) LLP, practising commercial litigation, insurance law and professional-malpractice defence. He earned his J.D. from the University of Notre Dame in 1993 and has been listed in <i>The Best Lawyers in America</i> since 2010. In June 2026 he helped the Yoon and Curvin families find a San Francisco real-estate attorney, which, together with the rare surname, points strongly to him being Will's father.</p>
+  <p><span class="tag warn">Probable</span>relationship to Will needs confirming</p>
+ </div>
+</div>
+</div></section>
+
+<section id="heritage"><div class="wrap">
+<h2>Where the two surnames come from</h2>
+<p class="lede">Background on each family name. These are histories of the surnames, not proof of descent from any person named.</p>
+<div class="her">
+ <article>
+  <span class="big">尹</span>
+  <h3>Yoon (윤, 尹)</h3>
+  <p>Yoon is one of Korea's major surnames, held by about 948,600 people in South Korea's 2000 census. Korean families belong to a clan identified by an ancestral seat (bon-gwan). By far the largest Yoon clan is the <b>Papyeong Yun</b> of Paju, with about 714,000 members, so it is the likeliest home of this family, though the family's own records (jokbo) would settle it.</p>
+  <ol class="steps">
+   <li><b>c. 918</b><span>General Yun Sin-dal, founder of the Papyeong clan, helps Wang Geon found the Goryeo dynasty.</span></li>
+   <li><b>1107</b><span>General Yun Gwan leads the Byeolmuban forces against the Jurchen; Papyeong Yuns still traditionally avoid eating carp in his memory.</span></li>
+   <li><b>1400s–1500s</b><span>Papyeong Yun women become queens of early Joseon, including Queen Jeonghui and Queen Munjeong.</span></li>
+   <li><b>Today</b><span>"Yoon" is the most common English spelling (49%), ahead of "Yun" (41%).</span></li>
+  </ol>
+ </article>
+ <article>
+  <span class="big">C</span>
+  <h3>Curvin (Curwen, Corwin)</h3>
+  <p>Curvin is a variant of Curwen, a family name from Cumberland on the English–Scottish border, linked to the place Culwen (Colvend) in Kirkcudbrightshire. Spellings drifted widely: Curwen, Curwin, Corwin, Kerwin and Curvin all appear. It remains rare in the United States, with 644 Curvins counted in 2020.</p>
+  <ol class="steps">
+   <li><b>Medieval</b><span>The Curwens hold Workington Hall in Cumberland as their family seat for centuries.</span></li>
+   <li><b>1634–1641</b><span>Early Corwin and Curwin settlers arrive in Salem, Massachusetts, from Cumberland, among them the merchant George Corwin.</span></li>
+   <li><b>1692</b><span>Jonathan Corwin of Salem serves as a judge in the Salem witch trials.</span></li>
+   <li><b>1756–1828</b><span>John Christian Curwen of Workington Hall becomes a noted agricultural reformer and member of Parliament.</span></li>
+  </ol>
+  <p class="note">No link between Will's line and these early figures has been traced yet.</p>
+ </article>
+</div>
+</div></section>
+
+<section id="next"><div class="wrap">
+<h2>What will take the tree further back</h2>
+<p class="lede">Public records reach living people poorly, so the next generations depend on what the family knows. Each answer below unlocks searchable records (census, immigration, obituaries, Korean clan registers).</p>
+<ol class="qs">
+ <li><b>Tim's parents</b>Their names in Korean and English, birth years, hometowns in Korea, and whether they emigrated.</li>
+ <li><b>The Yoon clan seat (bon-gwan)</b>Papyeong or another? A family jokbo (genealogy book) can carry the line back many centuries.</li>
+ <li><b>Imelda's family</b>Her maiden name, birthplace, and her parents' names.</li>
+ <li><b>Will's parents</b>Confirm Tom Curvin as his father, and his mother's full and maiden name.</li>
+ <li><b>Will's grandparents</b>Names and hometowns on both sides; Curvin obituaries and census records are searchable once we have them.</li>
+ <li><b>Key dates</b>Birth dates and places for Caroline and Will, and the date and place of the wedding ceremony itself.</li>
+</ol>
+</div></section>
+
+<section id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ul class="src">
+ <li>Family correspondence and documents held by Tim Yoon (2026): names, relationships, wedding celebration, San Francisco home</li>
+ <li><a href="https://www.bestlawyers.com/lawyers/thomas-w-tom-curvin/53131">Best Lawyers: Thomas W. "Tom" Curvin</a></li>
+ <li><a href="https://en.wikipedia.org/wiki/Yoon_(Korean_surname)">Wikipedia: Yoon (Korean surname)</a></li>
+ <li><a href="https://en.wikipedia.org/wiki/Korean_clans">Wikipedia: Korean clans</a></li>
+ <li><a href="https://namecensus.com/last-names/curvin-surname-popularity">NameCensus: Curvin surname</a></li>
+ <li><a href="https://www.houseofnames.com/curvin-family-crest">House of Names: Curvin family history</a> (commercial; use with care)</li>
+ <li><a href="https://en.wikipedia.org/wiki/Workington_Hall">Wikipedia: Workington Hall</a></li>
+ <li><a href="https://en.wikipedia.org/wiki/John_Christian_Curwen">Wikipedia: John Christian Curwen</a></li>
+ <li><a href="https://historyofmassachusetts.org/jonathan-corwin-salem-witch-judge/">History of Massachusetts: Jonathan Corwin</a></li>
+ <li><a href="https://freepages.rootsweb.com/~riss/genealogy/baldwin/bw/corw_origins.html">RootsWeb: Our Corwin origins</a></li>
+</ul>
+</div></section>
+</main>
+<footer><div class="wrap">Draft compiled December 2026. Living people are shown with only the details the family already shares.</div></footer>
+</body>
+</html>
